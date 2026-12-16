@@ -18,6 +18,7 @@ Thumbs.db
 ### Local configuration: never commit. application-example.properties is the committed template. ###
 src/main/resources/application-*.properties
 !src/main/resources/application-example.properties
+src/main/resources/application-dev.properties
 src/main/resources/application-*.yml
 .env
 .env.*
@@ -42,3 +43,4 @@ hs_err_pid*.log
 replay_pid*.log
 *.log
 logs/
+

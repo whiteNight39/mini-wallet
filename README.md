@@ -6,12 +6,14 @@ This starter has one working example, FAQs, so you can see how the code is laid 
 
 ## Run it
 
-You need JDK 21 (Gradle downloads it if it's missing) and PostgreSQL.
+You need JDK 21 (Gradle downloads it if it's missing). The database is a shared dev database that's already set up, so you don't install PostgreSQL.
 
-1. Create a database: `CREATE DATABASE mini_wallet_dev;`
-2. Copy `src/main/resources/application-example.properties` to `application-dev.properties` in the same folder and fill in your database username and password. Git ignores this file, so your password never gets committed.
+1. Copy `src/main/resources/application-example.properties` to `application-dev.properties` in the same folder.
+2. Replace its three `datasource` lines with the ones you were given. Git ignores this file: the password must never be committed, pasted in chat or put anywhere else in the code.
 3. Run `./gradlew bootRun` (on Windows: `gradlew.bat bootRun`). The migrations in `src/main/resources/db/migration` create the tables when the app starts.
 4. Open http://localhost:8080/swagger-ui.html and try `POST /api/faqs`, then `GET /api/faqs`.
+
+To look inside the database, connect a client such as DataGrip or pgAdmin with the same details.
 
 ## Test
 
